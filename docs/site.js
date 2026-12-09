@@ -5,7 +5,6 @@
   "use strict";
 
   var config = JSON.parse(document.getElementById("app-config").textContent);
-  var primary = document.getElementById("primary");
   var meta = document.getElementById("meta");
   var osNote = document.getElementById("os-note");
   var base = "https://github.com/" + config.owner + "/" + config.repo + "/releases";
@@ -25,8 +24,11 @@
   var match = config.downloads.filter(function (d) { return d.os === os; })[0];
 
   if (match) {
-    primary.href = base + "/latest/download/" + match.file;
-    primary.querySelector("span").textContent = "Download for " + match.short;
+    // The hero button and the closing band both carry data-primary
+    document.querySelectorAll("[data-primary]").forEach(function (a) {
+      a.href = base + "/latest/download/" + match.file;
+      a.querySelector("span").textContent = "Download for " + match.short;
+    });
   } else if (os) {
     var supported = config.downloads.map(function (d) { return d.short; });
     supported = supported.filter(function (s, i) { return supported.indexOf(s) === i; });
@@ -49,7 +51,7 @@
 
   function markUnreleased() {
     meta.textContent = "No installer has been published yet.";
-    document.querySelectorAll("a[data-file], #primary").forEach(function (a) {
+    document.querySelectorAll("a[data-file], [data-primary]").forEach(function (a) {
       a.href = base;
       a.setAttribute("aria-disabled", "true");
     });

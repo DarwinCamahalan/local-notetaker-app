@@ -10,47 +10,93 @@
   <meta name="theme-color" content="#08090c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://darwincamahalan.github.io/local-notetaker-app/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Local Notetaker">
   <meta property="og:title" content="Download Local Notetaker for Mac">
   <meta property="og:description" content="A private meeting recorder that transcribes on your own Mac. Free download for Mac.">
   <meta property="og:url" content="https://darwincamahalan.github.io/local-notetaker-app/">
-  <meta property="og:image" content="https://darwincamahalan.github.io/local-notetaker-app/media/dashboard.webp">
+  <meta property="og:image" content="https://darwincamahalan.github.io/local-notetaker-app/media/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Local Notetaker: A private meeting recorder that transcribes on your own Mac">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="media/icon.png">
+  <link rel="icon" href="media/app-icon.png">
+  <link rel="apple-touch-icon" href="media/app-icon.png">
   <link rel="preload" href="Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sections.css">
 </head>
-<body>
-  <header class="wrap top">
-    <a class="brand" href="https://darwincamahalan.github.io/"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v18M5 7h4a9 9 0 0 1 0 18H5" stroke="currentColor"/><path d="M27.4 10.2A9 9 0 1 0 27.4 21.8" stroke="var(--signal)"/></svg>Darwin Camahalan</a>
-    <nav aria-label="Links">
-      <a href="https://github.com/DarwinCamahalan/local-notetaker-app/releases">All releases</a>
+<body style="--accent:#f97316">
+  <header class="top-bar">
+    <div class="wrap top">
+      <a class="brand" href="#top"><img class="brand-icon" src="media/app-icon.png" alt="" width="32" height="32"><span>Local Notetaker</span></a>
+      
+    <nav aria-label="Page">
+      <a class="wide" href="#how">How it works</a><a class="wide" href="#features">Features</a><a class="wide" href="#screenshots">Screenshots</a><a class="wide" href="https://github.com/DarwinCamahalan/local-notetaker-app/releases">Releases</a>
+      <a class="btn small" href="#download">Download</a>
     </nav>
+    </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="top">
     <section class="hero">
-      <img class="app-icon" src="media/icon.png" alt="" width="80" height="80">
+      <div class="glow" aria-hidden="true"></div>
+      <img class="app-icon" src="media/app-icon.png" alt="" width="96" height="96">
       <h1>Local Notetaker</h1>
       <p class="lead">A private meeting recorder that transcribes on your own Mac</p>
       <div class="cta">
-        <a class="btn primary" id="primary" href="https://github.com/DarwinCamahalan/local-notetaker-app/releases/latest/download/Local-Notetaker-mac-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download for Mac</span></a>
-        
+        <a class="btn primary" id="primary" data-primary href="https://github.com/DarwinCamahalan/local-notetaker-app/releases/latest/download/Local-Notetaker-mac-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download for Mac</span></a>
+        <a class="btn" href="#how">See how it works</a>
       </div>
       <p class="meta" id="meta">Free download for Mac</p>
       <p class="os-note" id="os-note"></p>
-      <figure class="stage"><video src="media/demo.mp4" poster="media/dashboard.webp" width="1200" height="800" autoplay muted loop playsinline aria-label="Local Notetaker recording and summarising a meeting"></video></figure>
-    </section>
-
-    <section class="block" aria-labelledby="what">
-      <h2 id="what">What it does</h2>
-      <p class="intro">Records the microphone, system audio and screen of any call, writes a live transcript on your computer and turns it into a summary, key points and action items with a local AI model. Nothing leaves your Mac unless you set it up.</p>
-      <ul class="features">
-        <li><h3>Transcribes on your Mac</h3><p>A Whisper speech model runs on your own computer, with noise reduction before it listens.</p></li><li><h3>Notes from a local model</h3><p>Summaries, key points and action items come from Ollama or any OpenAI-compatible server you choose.</p></li><li><h3>Search every meeting</h3><p>Full-text search across all meetings, an Ask AI panel per meeting, and notes saved as Markdown.</p></li><li><h3>Your data stays yours</h3><p>Back up and restore to move every meeting to another computer. Keys are kept in the macOS keychain.</p></li>
-      </ul>
+      <ul class="badges"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>No account</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>No cloud upload</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Free, MIT licence</li></ul>
+      
+      <figure class="stage">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Local Notetaker</span></div>
+        <video src="media/demo.mp4" poster="media/dashboard.webp" width="1200" height="800" autoplay muted loop playsinline aria-label="Local Notetaker recording and summarising a meeting"></video>
+      </figure>
     </section>
 
     
-    <section class="block" aria-labelledby="shots">
+    <section class="block" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="how">
+        <li>
+          <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg></span>
+          <span class="step-no">Step 1</span>
+          <h3>Press record</h3>
+          <p>Before a call, in any meeting app or browser tab. It captures your microphone, the call&#39;s audio and the screen.</p>
+        </li>
+        <li>
+          <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8.5v7M10.5 5v14M14 8v8M17.5 10v4M21 12h-1"/></svg></span>
+          <span class="step-no">Step 2</span>
+          <h3>Watch the transcript</h3>
+          <p>Whisper writes what is said on your Mac as people speak, with noise reduction first.</p>
+        </li>
+        <li>
+          <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 16h4"/></svg></span>
+          <span class="step-no">Step 3</span>
+          <h3>Get the notes</h3>
+          <p>A local model writes the summary, key points and action items as soon as the call ends.</p>
+        </li></ol>
+    </section>
+    
+    <section class="block" id="features" aria-labelledby="what">
+      <h2 id="what">What it does</h2>
+      <p class="intro">Records the microphone, system audio and screen of any call, writes a live transcript on your computer and turns it into a summary, key points and action items with a local AI model. Nothing leaves your Mac unless you set it up.</p>
+      <ul class="features cards"><li class="card"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1.5M7 8.5v7M10.5 5v14M14 8v8M17.5 10v4M21 12h-1"/></svg></span><h3>Transcribes on your Mac</h3><p>A Whisper speech model runs on your own computer, with noise reduction before it listens.</p></li><li class="card"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span><h3>Notes from a local model</h3><p>Summaries, key points and action items come from Ollama or any OpenAI-compatible server you choose.</p></li><li class="card"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg></span><h3>Search every meeting</h3><p>Full-text search across all meetings, an Ask AI panel per meeting, and notes saved as Markdown.</p></li><li class="card"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></svg></span><h3>Your data stays yours</h3><p>Back up and restore to move every meeting to another computer. Keys are kept in the macOS keychain.</p></li></ul>
+    </section>
+    
+    <section class="block privacy" aria-labelledby="privacy-title">
+      <div class="privacy-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></svg></div>
+      <div>
+        <h2 id="privacy-title">Your meetings never leave your Mac</h2>
+        <p>Recordings, transcripts and notes are written to your own disk. Nothing is uploaded anywhere unless you set it up yourself.</p>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>No account, no API key and no telemetry</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Transcription runs on the computer, not a server</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Summaries default to Ollama on your own machine</li></ul>
+      </div>
+    </section>
+    
+    <section class="block" id="screenshots" aria-labelledby="shots">
       <h2 id="shots">Screenshots</h2>
       <div class="shots">
         <figure>
@@ -88,7 +134,7 @@
             <span>Disk image for Macs with an M1 chip or newer</span>
             <span class="size" data-size="Local-Notetaker-mac-arm64.dmg"></span>
           </div>
-          <a class="btn" href="https://github.com/DarwinCamahalan/local-notetaker-app/releases/latest/download/Local-Notetaker-mac-arm64.dmg" data-file="Local-Notetaker-mac-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download</a>
+          <a class="btn" href="https://github.com/DarwinCamahalan/local-notetaker-app/releases/latest/download/Local-Notetaker-mac-arm64.dmg" data-file="Local-Notetaker-mac-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download</a>
         </li>
       </ul>
       <p class="note" id="release-note">Every version and its notes are on <a href="https://github.com/DarwinCamahalan/local-notetaker-app/releases">the releases page</a>.</p>
@@ -105,11 +151,18 @@
       <h2 id="needs">What you need</h2>
       <ul class="needs"><li>A Mac with Apple Silicon (M1 or newer) and macOS 12 or later. Recording system audio needs macOS 14.2 or later.</li><li>About 250 MB of free space for the speech model, downloaded once during setup.</li><li>Optional: Ollama, or another OpenAI-compatible server, for summaries and Ask AI.</li></ul>
     </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <img class="app-icon small" src="media/app-icon.png" alt="" width="64" height="64">
+      <h2 id="closing-title">Get Local Notetaker</h2>
+      <p>A private meeting recorder that transcribes on your own Mac.</p>
+      <a class="btn primary" data-primary href="https://github.com/DarwinCamahalan/local-notetaker-app/releases/latest/download/Local-Notetaker-mac-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download for Mac</span></a>
+    </section>
   </main>
 
   <footer class="wrap foot">
-    <p>Made by <a href="https://darwincamahalan.github.io/">Darwin Camahalan</a>. Rebuilt from the open-source Call.md by VideoDB.</p>
-    <p>MIT licence</p>
+    <p class="made">Made by <a class="author" href="https://darwincamahalan.github.io/"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v18M5 7h4a9 9 0 0 1 0 18H5" stroke="currentColor"/><path d="M27.4 10.2A9 9 0 1 0 27.4 21.8" stroke="var(--signal)"/></svg>Darwin Camahalan</a>. Rebuilt from the open-source Call.md by VideoDB.</p>
+    <p>MIT licence · <a href="https://github.com/DarwinCamahalan/local-notetaker-app/releases">Releases</a></p>
   </footer>
 
   <script type="application/json" id="app-config">{"owner":"DarwinCamahalan","repo":"local-notetaker-app","name":"Local Notetaker","downloads":[{"os":"mac","file":"Local-Notetaker-mac-arm64.dmg","short":"Mac"}]}</script>

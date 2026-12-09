@@ -20,6 +20,8 @@
   --muted: #4c525d;
   --faint: #666c77;
   --signal: #ff5b2e;
+  --accent: var(--signal);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --radius: 20px;
   --pad: 8px;
   color-scheme: light dark;
@@ -46,7 +48,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 88px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -80,39 +82,88 @@ a {
   margin-inline: auto;
 }
 
-/* Header and footer */
+/* Header: the app's own icon and name, page links, and a download button */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  transition: border-color 0.2s;
+}
+@supports (animation-timeline: scroll()) {
+  .top-bar {
+    animation: bar-line linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+  @keyframes bar-line {
+    to {
+      border-bottom-color: var(--line);
+    }
+  }
+}
 .top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-block: 20px;
+  min-height: 68px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
-.brand svg {
-  width: 28px;
-  height: 28px;
-  color: var(--ink);
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
 }
-.top nav a,
+.brand-icon.tile {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+}
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 15px;
+}
+.top nav a:not(.btn),
 .foot a {
   color: var(--muted);
   text-decoration: none;
 }
-.top nav a:hover,
+.top nav a:not(.btn):hover,
 .foot a:hover {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.foot .author {
+  color: var(--ink);
+  font-weight: 550;
+  white-space: nowrap;
+}
+.foot .author svg {
+  display: inline;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: -4px;
+}
 .foot {
-  margin-top: 96px;
+  margin-top: 64px;
   border-top: 1px solid var(--line);
   padding-block: 32px;
   font-size: 14px;
@@ -128,14 +179,34 @@ a {
 
 /* Hero: a centred stack with the product picture below it */
 .hero {
-  padding-top: 56px;
+  position: relative;
+  padding-top: 64px;
   text-align: center;
 }
+.glow {
+  position: absolute;
+  inset: -24px 0 auto;
+  z-index: -1;
+  height: 600px;
+  background:
+    radial-gradient(40% 55% at 50% 18%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(70% 60% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 75%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 65%, transparent);
+}
 .app-icon {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 24px;
-  border-radius: 20px;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 28px;
+  border-radius: 22px;
+  filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--accent) 28%, transparent));
+}
+.app-icon.small {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  border-radius: 16px;
 }
 .app-icon.tile {
   display: grid;
@@ -197,6 +268,11 @@ h1 {
 .btn.primary:hover {
   opacity: 0.88;
 }
+.btn.small {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 15px;
+}
 .btn svg {
   width: 18px;
   height: 18px;
@@ -229,6 +305,29 @@ h1 {
 .os-note:empty {
   display: none;
 }
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+.badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.badges svg,
+.privacy li svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
 
 /* Product picture in a quiet window frame (outer radius = inner radius + padding) */
 .stage {
@@ -245,6 +344,43 @@ h1 {
   width: 100%;
   border-radius: calc(var(--radius) - var(--pad));
   background: var(--surface-2);
+}
+.stage:has(.chrome) > img,
+.stage:has(.chrome) > video {
+  border-radius: 0 0 calc(var(--radius) - var(--pad)) calc(var(--radius) - var(--pad));
+}
+.chrome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: calc(var(--radius) - var(--pad)) calc(var(--radius) - var(--pad)) 0 0;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.chrome i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.chrome i:nth-child(2) {
+  background: #febc2e;
+}
+.chrome i:nth-child(3) {
+  background: #28c840;
+}
+.chrome span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--faint);
+  pointer-events: none;
 }
 .stage.portrait {
   max-width: 340px;
@@ -427,6 +563,12 @@ h2 {
     width: 100%;
   }
   .top nav .wide {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .top nav .wide:not(:first-child) {
     display: none;
   }
 }
